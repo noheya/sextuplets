@@ -439,6 +439,44 @@
       margin-top: 32px;
       padding: 0 16px;
     }
+
+    /* 頁尾品牌 Logo 與版權區 */
+    .site-footer {
+      max-width: 1180px;
+      margin: 28px auto 0;
+      padding: 20px 16px 0;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-align: center;
+    }
+
+    .footer-logo-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      opacity: 0.92;
+      transition: opacity 0.15s ease;
+    }
+
+    .footer-logo-link:hover {
+      opacity: 1;
+    }
+
+    .footer-logo-img {
+      max-height: 44px;
+      width: auto;
+      display: block;
+    }
+
+    .footer-copyright {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
   </style>
 </head>
 <body>
@@ -506,15 +544,21 @@
   <!-- 64 種六連音組合容器 -->
   <main class="container" id="patternsContainer"></main>
 
-  <p class="footer-note">點擊任一節奏卡片即可循環播放小鼓聲；再次點擊同一張或按「停止」結束播放。</p>
+  <footer class="site-footer" aria-label="網站頁尾">
+    <a class="footer-logo-link" href="https://www.woodshed.tw/" target="_blank" rel="noopener noreferrer" title="前往 木屑音樂教育 Woodshed">
+      <!-- 請確保「木屑音樂教育LOGO-去背.png」與 index.html 放在同一個資料夾（或換成你的圖片公開網址） -->
+      <img class="footer-logo-img" src="木屑音樂教育LOGO-去背.png" alt="木屑音樂教育 Woodshed Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';" />
+      <span style="display:none; font-weight:800; color:#1F354D; font-size:1.05rem; letter-spacing:0.06em;">木屑音樂教育 WOODSHED</span>
+    </a>
+    <p class="footer-copyright">© 2026 木屑 X Woodshed. All rights reserved.</p>
+  </footer>
 
   <script>
     (function () {
       'use strict';
 
       // ============================================================
-      // 1. 產生全部 64 種六連音二進位組合，並依打擊數 6 -> 0 排序
-      //    陣列元素 1 = 打擊（八分音符），0 = 休止（八分休止符）
+      // 1. 生成全部 64 種六連音組合 (2^6 = 64) 並依打擊數分組排序
       // ============================================================
       function generateAllPatterns() {
         const all = [];
